@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stuja Coffee</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@100..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- keep your existing stylesheet (doesn't break anything) -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* =========================================================================
+       PREMIUM ZONE: brown background ONLY for Login (scoped)
+       ========================================================================= */
+    #login {
+      position: relative;
+      padding: 90px 0;
+      scroll-margin-top: 90px;
+      overflow: hidden;
+
+      /* brown like footer vibe */
+      background: radial-gradient(900px 420px at 20% 10%, rgba(192, 106, 26, 0.35), rgba(0, 0, 0, 0)),
+        radial-gradient(720px 360px at 80% 30%, rgba(107, 63, 29, 0.35), rgba(0, 0, 0, 0)),
+        linear-gradient(180deg, #2a1b12 0%, #1f140e 100%);
+    }
+
+    /* subtle texture glow for login only */
+    #login::before,
+    #login::after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      filter: blur(48px);
+      opacity: 0.14;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #login::before {
+      top: -180px;
+      left: -180px;
+      background: #c06a1a;
+    }
+
+    #login::after {
+      bottom: -200px;
+      right: -200px;
+      background: #6b3f1d;
+    }
+
+    #login .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Make headings readable on brown background (login only) */
+    #login .section-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    #login .section-header .section-subtitle {
+      color: rgba(255, 255, 255, 0.72);
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-family: "Montserrat", sans-serif;
+    }
+
+    #login .section-header .section-title {
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    #login .section-header .section-desc {
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    /* =========================================================================
+       LOGIN STYLES (scoped)
+       ========================================================================= */
+    #login .login-wrapper {
+      display: grid;
+      place-items: center;
+      margin-top: 18px;
+    }
+
+    #login .login-card {
+      width: min(520px, 100%);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    #login .login-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    #login .login-field label {
+      display: block;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: 0.2px;
+      margin: 0 0 8px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    #login .login-field input {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      outline: none;
+      background: rgba(0, 0, 0, 0.20);
+      color: rgba(255, 255, 255, 0.90);
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.96rem;
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    #login .login-field input::placeholder {
+      color: rgba(255, 255, 255, 0.48);
+    }
+
+    #login .login-field input:focus {
+      border-color: rgba(192, 106, 26, 0.70);
+      box-shadow: 0 10px 26px rgba(192, 106, 26, 0.22);
+      transform: translateY(-1px);
+      background: rgba(0, 0, 0, 0.26);
+    }
+
+    #login .login-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 2px;
+      flex-wrap: wrap;
+    }
+
+    #login .login-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.72);
+      user-select: none;
+    }
+
+    #login .login-check input {
+      width: 18px;
+      height: 18px;
+      accent-color: #c06a1a;
+    }
+
+    #login .login-link {
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.92rem;
+      text-decoration: none;
+      color: #ffb068;
+      font-weight: 700;
+      opacity: 0.95;
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+
+    #login .login-link:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+      text-decoration: underline;
+    }
+
+    #login .login-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 520px) {
+      #login .login-card {
+        padding: 20px;
+        border-radius: 20px;
+      }
+
+      #login .login-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    #login .login-note {
+      margin-top: 12px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    #login .login-note a {
+      color: #ffb068;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    #login .login-note a:hover {
+      text-decoration: underline;
+    }
+
+    /* =========================================================================
+       LOCATIONS: change ONLY the background to match Products vibe (cream)
+       (and adjust text colors so it stays readable)
+       ========================================================================= */
+    #locations {
+      position: relative;
+      padding: 90px 0;
+      scroll-margin-top: 90px;
+      overflow: hidden;
+
+      /* cream / soft like products section */
+      background: linear-gradient(180deg, #f6f2df 0%, #f3efd8 100%);
+    }
+
+    /* remove brown glows for locations, replace with soft accents */
+    #locations::before,
+    #locations::after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      filter: blur(44px);
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #locations::before {
+      top: -180px;
+      left: -180px;
+      background: rgba(192, 106, 26, 0.35);
+    }
+
+    #locations::after {
+      bottom: -220px;
+      right: -220px;
+      background: rgba(107, 63, 29, 0.28);
+    }
+
+    #locations .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* headings for light background */
+    #locations .section-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    #locations .section-header .section-subtitle {
+      color: rgba(192, 106, 26, 0.95);
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 800;
+      font-family: "Montserrat", sans-serif;
+    }
+
+    #locations .section-header .section-title {
+      color: rgba(60, 40, 24, 0.92);
+    }
+
+    #locations .section-header .section-desc {
+      color: rgba(60, 40, 24, 0.70);
+    }
+
+    /* =========================================================================
+       LOCATIONS (scoped): Map + Filter + Cards (same function)
+       ========================================================================= */
+    #locations .locations-tools {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 10px 0 18px;
+    }
+
+    #locations .filter-btn {
+      border: 1px solid rgba(60, 40, 24, 0.20);
+      background: rgba(255, 255, 255, 0.55);
+      color: rgba(60, 40, 24, 0.82);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+    }
+
+    #locations .filter-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.80);
+      border-color: rgba(60, 40, 24, 0.30);
+    }
+
+    #locations .filter-btn.active {
+      background: rgba(192, 106, 26, 0.18);
+      border-color: rgba(192, 106, 26, 0.45);
+      color: rgba(60, 40, 24, 0.92);
+    }
+
+    #locations .map-shell {
+      width: min(980px, 100%);
+      margin: 0 auto 20px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(60, 40, 24, 0.16);
+      background: rgba(255, 255, 255, 0.55);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.10);
+    }
+
+    #locations .map-shell iframe {
+      width: 100%;
+      height: 340px;
+      border: 0;
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      #locations .map-shell iframe {
+        height: 280px;
+      }
+    }
+
+    #locations .locations-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 980px) {
+      #locations .locations-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      #locations .locations-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    #locations .location-card {
+      border-radius: 22px;
+      padding: 18px;
+      border: 1px solid rgba(60, 40, 24, 0.14);
+      background: rgba(255, 255, 255, 0.60);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 16px 52px rgba(0, 0, 0, 0.10);
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    #locations .location-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 70px rgba(0, 0, 0, 0.14);
+    }
+
+    #locations .location-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    #locations .location-title {
+      font-family: "Playfair Display", serif;
+      font-weight: 900;
+      font-size: 1.25rem;
+      margin: 0;
+      color: rgba(60, 40, 24, 0.92);
+      letter-spacing: 0.2px;
+    }
+
+    #locations .location-badge {
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(192, 106, 26, 0.12);
+      color: rgba(192, 106, 26, 0.95);
+      border: 1px solid rgba(192, 106, 26, 0.25);
+      white-space: nowrap;
+    }
+
+    #locations .location-meta {
+      display: grid;
+      gap: 8px;
+      margin: 10px 0 14px;
+      font-family: "Montserrat", sans-serif;
+      color: rgba(60, 40, 24, 0.72);
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+
+    #locations .location-meta i {
+      width: 18px;
+      color: rgba(192, 106, 26, 0.95);
+      opacity: 0.95;
+      margin-right: 8px;
+    }
+
+    #locations .location-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    #locations .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    #locations .locations-note {
+      text-align: center;
+      margin-top: 18px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.9rem;
+      color: rgba(60, 40, 24, 0.66);
+    }
+
+    /* keep this link style consistent */
+    #locations .login-link {
+      color: rgba(192, 106, 26, 0.95);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    #locations .login-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body class="no-transition">
+  <header>
+    <div class="container header-container">
+      <a href="#" class="logo">
+        <i class="fa-solid fa-mug-hot logo-icon"></i>
+        <div class="logo-text">Stuja<span>Coffee</span></div>
+      </a>
+
+      <div class="hamburger">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+
+      <nav class="nav-menu">
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#locations">Locations</a></li>
+          <li><a href="#contacts">Contacts</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-buttons desktop-only">
+        <button class="theme-toggle" aria-label="Toggle Dark Mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <a href="#login" class="btn btn-secondary">Sign In</a>
+        <a href="#" class="btn btn-primary">Order online</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="hero-subtitle">
+          <i class="fa-solid fa-seedling"></i>Ethically Sourced Beans
+        </div>
+        <h1 class="hero-title">Stuja Coffee <br><span>Crafted with Passion</span></h1>
+        <p class="hero-text">Explore Stuja Coffee’s single-origin selections, roasted in small batches for refined taste and aroma.
+Experience the craft from bean to cup—guided by our master roasters.
+        </p>
+        <div class="hero-buttons">
+          <a href="#" class="btn btn-secondary">Visit Our Cafe</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="coffee1.jpeg" alt="Coffee Cup">
+      </div>
+    </div>
+  </section>
+
+  <section class="products" id="products">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-subtitle">Our Selection</div>
+        <h2 class="section-title">Signature Coffee Blends</h2>
+        <p class="section-desc">Each batch is carefully roasted
+          to highlight the unique characteristics of the beans.</p>
+      </div>
+
+      <div class="product-grid">
+
+        <div class="product-item">
+          <div class="product-card">
+            <img src="coffee2.jpeg" alt="Ethiopian Coffee">
+          </div>
+          <div class="product-info">
+            <div class="product-tag">BESTSELLER</div>
+            <h3 class="product-title">Ethiopian Yirgacheffe</h3>
+            <p class="product-desc">Floral notes with bright citrus acidity and a tea-like body. Light roast.</p>
+            <div class="product-footer">
+              <div class="product-price">$18.99</div>
+              <div class="product-rating">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star-half-stroke"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-item">
+          <div class="product-card">
+            <img src="coffee2.jpeg" alt="Colombian Coffee">
+          </div>
+          <div class="product-info">
+            <div class="product-tag">BESTSELLER</div>
+            <h3 class="product-title">Colombian Supremo</h3>
+            <p class="product-desc">Rich caramel sweetness with nutty undertones. Medium roast.</p>
+            <div class="product-footer">
+              <div class="product-price">$16.99</div>
+              <div class="product-rating">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-item">
+          <div class="product-card">
+            <img src="coffee2.jpeg" alt="Espresso">
+          </div>
+          <div class="product-info">
+            <div class="product-tag">NEW</div>
+            <h3 class="product-title">Dark Roast Espresso</h3>
+            <p class="product-desc">Bold and intense with dark chocolate notes. Dark roast.</p>
+            <div class="product-footer">
+              <div class="product-price">$17.99</div>
+              <div class="product-rating">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-item">
+          <div class="product-card">
+            <img src="coffee2.jpeg" alt="House Blend">
+          </div>
+          <div class="product-info">
+            <div class="product-tag">CLASSIC</div>
+            <h3 class="product-title">House Blend</h3>
+            <p class="product-desc">Smooth and balanced, perfect for your morning cup.</p>
+            <div class="product-footer">
+              <div class="product-price">$15.99</div>
+              <div class="product-rating">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ Login Section (brown premium zone) -->
+  <section class="login" id="login">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-subtitle">Account</div>
+        <h2 class="section-title">Sign In</h2>
+        <p class="section-desc">Access your account to track orders and manage your preferences.</p>
+      </div>
+
+      <div class="login-wrapper">
+        <div class="login-card">
+          <form class="login-form" action="#" method="post" autocomplete="on">
+            <div class="login-field">
+              <label for="loginEmail">Email</label>
+              <input id="loginEmail" name="email" type="email" placeholder="you@email.com" required>
+            </div>
+
+            <div class="login-field">
+              <label for="loginPassword">Password</label>
+              <input id="loginPassword" name="password" type="password" placeholder="••••••••" required>
+            </div>
+
+            <div class="login-row">
+              <label class="login-check">
+                <input type="checkbox" name="remember" />
+                <span>Remember me</span>
+              </label>
+
+              <a class="login-link" href="#" aria-label="Forgot password">Forgot password?</a>
+            </div>
+
+            <div class="login-actions">
+              <button type="submit" class="btn btn-primary">Sign In</button>
+              <a href="#" class="btn btn-secondary">Create Account</a>
+            </div>
+
+            <p class="login-note">
+              By signing in, you agree to our <a href="#" class="login-link">Terms</a> and <a href="#" class="login-link">Privacy Policy</a>.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ Locations Section (NOW cream like Products) -->
+  <section class="locations" id="locations">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-subtitle">Find Us</div>
+        <h2 class="section-title">Our Locations</h2>
+        <p class="section-desc">Visit a Stuja Coffee near you. Fresh brews, cozy space, and friendly baristas.</p>
+      </div>
+
+      <!-- Filters -->
+      <div class="locations-tools" aria-label="Location Filters">
+        <button class="filter-btn active" type="button" data-filter="all">All</button>
+        <button class="filter-btn" type="button" data-filter="jaksel">Jakarta Selatan</button>
+        <button class="filter-btn" type="button" data-filter="jakpus">Jakarta Timur</button>
+        <button class="filter-btn" type="button" data-filter="flagship">Jakarta Pusat</button>
+        <button class="filter-btn" type="button" data-filter="roastery">Jakarta Barat</button>
+        <button class="filter-btn" type="button" data-filter="express">Jakarta Utara</button>
+      </div>
+
+      <!-- 1 big map -->
+      <div class="map-shell" aria-label="Map">
+        <iframe src="https://www.google.com/maps?q=Jakarta&output=embed" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade" title="Stuja Coffee Map"></iframe>
+      </div>
+
+      <div class="locations-grid" id="locationsGrid">
+        <article class="location-card" data-area="jaksel" data-type="flagship">
+          <div class="location-top">
+            <h3 class="location-title">Cipete Corner</h3>
+            <span class="location-badge">FLAGSHIP</span>
+          </div>
+
+          <div class="location-meta">
+            <div><i class="fa-solid fa-location-dot"></i> Jakarta Selatan, Cipete</div>
+            <div><i class="fa-solid fa-clock"></i> Mon–Sat: 07:00–20:00</div>
+            <div><i class="fa-solid fa-phone"></i> (555) 123-4567</div>
+          </div>
+
+          <div class="location-actions">
+            <a class="btn btn-primary" target="_blank" rel="noopener"
+              href="https://www.google.com/maps?q=Jakarta+Selatan+Cipete">
+              <i class="fa-solid fa-map"></i> Get Directions
+            </a>
+            <a class="btn btn-secondary" href="#">
+              <i class="fa-solid fa-calendar-check"></i> Reserve Seat
+            </a>
+          </div>
+        </article>
+
+        <article class="location-card" data-area="jaksel" data-type="roastery">
+          <div class="location-top">
+            <h3 class="location-title">Kemang Roastery</h3>
+            <span class="location-badge">ROASTERY</span>
+          </div>
+
+          <div class="location-meta">
+            <div><i class="fa-solid fa-location-dot"></i> Jakarta Selatan, Kemang</div>
+            <div><i class="fa-solid fa-clock"></i> Daily: 08:00–21:00</div>
+            <div><i class="fa-solid fa-phone"></i> (555) 987-6543</div>
+          </div>
+
+          <div class="location-actions">
+            <a class="btn btn-primary" target="_blank" rel="noopener"
+              href="https://www.google.com/maps?q=Jakarta+Selatan+Kemang">
+              <i class="fa-solid fa-map"></i> Get Directions
+            </a>
+            <a class="btn btn-secondary" href="#">
+              <i class="fa-solid fa-mug-hot"></i> Explore Menu
+            </a>
+          </div>
+        </article>
+
+        <article class="location-card" data-area="jakpus" data-type="express">
+          <div class="location-top">
+            <h3 class="location-title">Senayan Express</h3>
+            <span class="location-badge">EXPRESS</span>
+          </div>
+
+          <div class="location-meta">
+            <div><i class="fa-solid fa-location-dot"></i> Jakarta Pusat, Senayan</div>
+            <div><i class="fa-solid fa-clock"></i> Mon–Fri: 07:30–19:30</div>
+            <div><i class="fa-solid fa-phone"></i> (555) 246-8101</div>
+          </div>
+
+          <div class="location-actions">
+            <a class="btn btn-primary" target="_blank" rel="noopener"
+              href="https://www.google.com/maps?q=Jakarta+Pusat+Senayan">
+              <i class="fa-solid fa-map"></i> Get Directions
+            </a>
+            <a class="btn btn-secondary" href="#">
+              <i class="fa-solid fa-bag-shopping"></i> Order Pickup
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <p class="locations-note">
+        Want us in your area?
+        <a href="#contacts" class="login-link">Contact us</a> for partnerships & events.
+      </p>
+    </div>
+  </section>
+
+  <footer id="contacts">
+    <div class="footer-content">
+      <div class="footer-column">
+        <h3>About BrewHaven</h3>
+        <p class="footer-text">Artisan coffee roasters dedicated to quality, sustainability, and the perfect cup.</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Contact Us</h3>
+        <ul class="address-links">
+          <li><i class="fas fa-map-marker-alt"></i> Jakarta Selatan, Cipete, OR</li>
+          <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+          <li><i class="fas fa-envelope"></i> hello@StujaCoffee.com</li>
+          <li><i class="fas fa-clock"></i> Mon-Sat: 7am-8pm</li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="#">Coffee Blends</a></li>
+          <li><a href="#">Brewing Guides</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Wholesale</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Media Links</h3>
+        <ul class="footer-links">
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">X</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="copyright">
+      &copy; 2025 Stuja Coffee Roasters. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- keep your existing JS -->
+  <script src="script.js"></script>
+
+  <!-- ✅ Locations filter JS (same as before, untouched) -->
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('#locations .filter-btn');
+      const cards = document.querySelectorAll('#locations .location-card');
+
+      function applyFilter(filter) {
+        cards.forEach(card => {
+          const area = card.getAttribute('data-area');
+          const type = card.getAttribute('data-type');
+
+          const show =
+            filter === 'all' ||
+            area === filter ||
+            type === filter;
+
+          card.style.display = show ? '' : 'none';
+        });
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          applyFilter(btn.getAttribute('data-filter'));
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>
